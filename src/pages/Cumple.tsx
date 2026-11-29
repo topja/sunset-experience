@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
@@ -13,10 +14,23 @@ const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=20
 const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Cumpleaños en El Quisco 🎂')}&dates=20261226T120000/20261227T000000&ctz=America/Santiago&location=${encodeURIComponent(DIRECCION + ', Chile')}&details=${encodeURIComponent('¡No olvides tu traje de baño, habrá piscina! Invitación: https://sunsetexperience.cl/cumple')}`;
 const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 
+// ✏️ Confirmaciones con Google Forms (vacío = se usa WhatsApp y no se muestra contador)
+const FORM_URL = ''; // link del formulario de Google
+const COUNT_CSV_URL = ''; // planilla publicada como CSV: la celda A1 tiene el total de asistentes
+
 const Cumple = () => {
+  const [total, setTotal] = useState<number | null>(null);
+  useEffect(() => {
+    if (!COUNT_CSV_URL) return;
+    fetch(`${COUNT_CSV_URL}${COUNT_CSV_URL.includes('?') ? '&' : '?'}t=${Date.now()}`)
+      .then((r) => r.text())
+      .then((t) => { const n = parseInt(t.split(/[\r\n,]/)[0].replace(/\D/g, ''), 10); if (!isNaN(n)) setTotal(n); })
+      .catch(() => {});
+  }, []);
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIRECCION + ', Chile')}`;
   const waze = `https://waze.com/ul?q=${encodeURIComponent(DIRECCION + ', Chile')}`;
-  const confirmar = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉')}`;
+  const whatsappConfirmar = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉')}`;
+  const confirmar = FORM_URL || whatsappConfirmar;
   const alojamiento = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Me gustaría quedarme el fin de semana del cumpleaños, ¿me ayudas con alojamiento? 🏖️')}`;
 
   const Item = ({ icon: Icon, title, children }: { icon: typeof MapPin; title: string; children: React.ReactNode }) => (
@@ -52,6 +66,9 @@ const Cumple = () => {
               <a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-5 h-5 mr-2" /> Agregar al calendario</a>
             </Button>
           </div>
+          {total !== null && total > 0 && (
+            <p className="mt-5 inline-flex self-start items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-white font-semibold">🎉 Ya somos {total} confirmados</p>
+          )}
         </div>
       </header>
 
@@ -100,8 +117,12 @@ const Cumple = () => {
           <div className="rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
             <p className="text-lg font-semibold">Confirma tu asistencia hasta el 5 de diciembre</p>
             <Button asChild size="lg" variant="secondary">
-              <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar por WhatsApp</a>
+              <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> {FORM_URL ? 'Confirmar asistencia' : 'Confirmar por WhatsApp'}</a>
             </Button>
+            {FORM_URL && (
+              <p className="text-sm"><a className="underline" href={whatsappConfirmar} target="_blank" rel="noopener">o escríbeme por WhatsApp</a></p>
+            )}
+            {total !== null && total > 0 && <p className="font-semibold">🎉 Ya somos {total} confirmados</p>}
             <p className="text-sm text-primary-foreground/90 pt-2">Y guárdalo en tu calendario:</p>
             <div className="flex flex-wrap justify-center gap-2">
               <Button asChild size="sm" variant="secondary"><a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-4 h-4 mr-2" /> Google Calendar</a></Button>
