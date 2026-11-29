@@ -14,7 +14,7 @@ const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=$
 const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 
 // ✏️ Link del formulario de Google para confirmar (vacío = se usa WhatsApp)
-const FORM_URL = '';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe3lmNIujhIx5ImweFSafCtYCYun0BP1btF9rVyq7mIN35UIA/viewform';
 
 const Cumple = () => {
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIRECCION + ', Chile')}`;
