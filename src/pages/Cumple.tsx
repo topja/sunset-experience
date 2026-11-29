@@ -10,7 +10,7 @@ import ceviche from '@/assets/combo-ceviche.jpg';
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
 const WHATSAPP = '56991748857';
 const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2';
-const RIU_TAI = 'https://www.booking.com/hotel/cl/resort-riu-tai-el-quisco1.es.html?checkin=2026-12-26&checkout=2026-12-27&group_adults=2';
+const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 const REGALOS = [
   'Un vino o espumante para brindar al atardecer',
   'Algo rico para la parrilla o para picar',
@@ -79,9 +79,9 @@ const Cumple = () => {
           </Item>
 
           <Item icon={BedDouble} title="¿Te quedas el fin de semana?">
-            <p>Una buena opción cerca es el <strong className="text-foreground">Resort Riu Tai</strong> (Av. Isidoro Dubournais 1571, El Quisco), con piscina y a pasos de la playa. O avísame y te ayudo a buscar otro alojamiento.</p>
+            <p>Una buena opción cerca es el <strong className="text-foreground">Resort Riu Tai</strong> que queda a pasos de la casa, con piscina y cerca de la playa. O avísame y te ayudo a buscar otro alojamiento.</p>
             <div className="flex flex-wrap gap-2">
-              <Button asChild size="sm"><a href={RIU_TAI} target="_blank" rel="noopener">Reservar en Riu Tai</a></Button>
+              <Button asChild size="sm"><a href={RIU_TAI} target="_blank" rel="noopener">Cotizar en Riu Tai</a></Button>
               <Button asChild size="sm" variant="outline"><a href={AIRBNB_QUISCO} target="_blank" rel="noopener">Ver Airbnb en El Quisco</a></Button>
               <Button asChild size="sm" variant="outline"><a href={alojamiento} target="_blank" rel="noopener">Pedir ayuda con alojamiento</a></Button>
             </div>
