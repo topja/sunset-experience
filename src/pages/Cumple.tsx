@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
-import pareja from '@/assets/sunset-pareja.jpg';
-import familia from '@/assets/sunset-familia.jpg';
-import amigos from '@/assets/sunset-amigos.jpg';
+import parrilla from '@/assets/combo-parrilla.jpg';
+import terraza from '@/assets/sunset-terraza.jpg';
+import ceviche from '@/assets/combo-ceviche.jpg';
 
 // ✏️ Datos de la invitación: cambia aquí la dirección, los regalos o el WhatsApp.
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
@@ -104,7 +104,7 @@ const Cumple = () => {
       <section className="container mx-auto px-4 pb-16 max-w-5xl">
         <h2 className="text-2xl font-heading font-semibold text-foreground mb-4 text-center">Nos vemos frente al mar 🌅</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {[pareja, familia, amigos].map((src, i) => (
+          {[parrilla, terraza, ceviche].map((src, i) => (
             <img key={src} src={src} alt="Atardeceres en El Quisco" loading="lazy" className={`w-full aspect-[4/3] object-cover rounded-xl ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`} />
           ))}
         </div>
