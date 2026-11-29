@@ -80,7 +80,7 @@ const Cumple = () => {
           <Item icon={Gift} title="Regalos">
             <p>No te compliques: con tu presencia es más que suficiente.</p>
             <p>Si quieres traer algo, trae tu trago preferido para compartirlo con los que estarán acá 🍷🍺</p>
-            <p>Y si eres porfiado y quieres comprar algo, acepto calcetas de lana de oveja: las usamos para andar dentro de la casa 🧦</p>
+            <p>Y si igual quieres traerme algo, acepto calcetas de lana de oveja: las usamos para andar dentro de la casa 🧦</p>
           </Item>
 
           <Item icon={BedDouble} title="¿Te quedas el fin de semana?">
