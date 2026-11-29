@@ -19,13 +19,20 @@ import nerudaNobel from '@/assets/neruda-nobel.jpg';
 import nerudaNobel2 from '@/assets/neruda-nobel-2.jpg';
 import nerudaNobel3 from '@/assets/neruda-nobel-3.jpg';
 import nerudaNobel4 from '@/assets/neruda-nobel-4.jpg';
+import cumpleCard from '@/assets/cumple-card.jpg';
+import { useNavigate } from 'react-router-dom';
 
-const experiences = [
-  { titleKey: 'exp.lunch', descKey: 'exp.lunchDesc', images: [lunchMesa, lunchSalmon, lunchBrindis, lunchImage], duration: '13:00 – 16:00' },
-  { titleKey: 'exp.sundowner', descKey: 'exp.sundownerDesc', images: [sunsetTerraza, sunsetFamilia, sunsetParrilla, sunsetMar, sunsetAmigos, sunsetPareja], duration: '16:00 – 20:30' },
-  { titleKey: 'exp.combo', descKey: 'exp.comboDesc', images: [comboParrilla, comboCeviche], duration: '13:00 – 20:30', featured: true },
-  { titleKey: 'exp.neruda2', descKey: 'exp.neruda2Desc', images: [nerudaNobel3, nerudaNobel4, nerudaNobel, nerudaNobel2], duration: '≈ 4 h', langs: 'English / Español' },
+type Exp = { titleKey: string; descKey: string; images: string[]; duration: string; featured?: boolean; langs?: string; hidden?: boolean; title?: string; desc?: string; href?: string };
+
+// hidden: true = experiencia desactivada por ahora (no se muestra)
+const allExperiences: Exp[] = [
+  { titleKey: '', descKey: '', title: 'Mi cumpleaños 🎂', desc: 'Sábado 26 de diciembre, desde mediodía. Piscina, playa y atardecer. Toca aquí para ver la dirección, qué traer y confirmar tu asistencia.', images: [cumpleCard], duration: 'Sáb 26 dic · 12:00', featured: true, href: '/cumple' },
+  { hidden: true, titleKey: 'exp.lunch', descKey: 'exp.lunchDesc', images: [lunchMesa, lunchSalmon, lunchBrindis, lunchImage], duration: '13:00 – 16:00' },
+  { hidden: true, titleKey: 'exp.sundowner', descKey: 'exp.sundownerDesc', images: [sunsetTerraza, sunsetFamilia, sunsetParrilla, sunsetMar, sunsetAmigos, sunsetPareja], duration: '16:00 – 20:30' },
+  { hidden: true, titleKey: 'exp.combo', descKey: 'exp.comboDesc', images: [comboParrilla, comboCeviche], duration: '13:00 – 20:30', featured: true },
+  { hidden: true, titleKey: 'exp.neruda2', descKey: 'exp.neruda2Desc', images: [nerudaNobel3, nerudaNobel4, nerudaNobel, nerudaNobel2], duration: '≈ 4 h', langs: 'English / Español' },
 ];
+const experiences = allExperiences.filter((e) => !e.hidden);
 
 // Fotos de cada experiencia: para agregar más, súmalas al arreglo "images".
 const PhotoCarousel = ({ images, alt }: { images: string[]; alt: string }) => {
@@ -84,6 +91,9 @@ const PhotoCarousel = ({ images, alt }: { images: string[]; alt: string }) => {
 
 const RecommendationsSection = () => {
   const { t } = useLanguage();
+  const navigate = useNavigate();
+  const title = (e: Exp) => e.title ?? t(e.titleKey);
+  const open = (e: Exp) => (e.href ? navigate(e.href) : openWhatsApp(title(e)));
   const openWhatsApp = (title: string) =>
     window.open(
       `https://wa.me/56991748857?text=${encodeURIComponent(`${t('exp.waMsg')} "${title}" 🌅`)}`,
@@ -101,7 +111,7 @@ const RecommendationsSection = () => {
           {t('exp.subtitle')}
         </p>
 
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className={`grid gap-6 mx-auto ${experiences.length === 1 ? "max-w-md" : "sm:grid-cols-2 xl:grid-cols-4 max-w-7xl"}`}>
           {experiences.map((exp, index) => (
             <Card
               key={index}
@@ -109,15 +119,15 @@ const RecommendationsSection = () => {
               style={{ animationDelay: `${index * 100}ms` }}
               role="link"
               tabIndex={0}
-              onClick={() => openWhatsApp(t(exp.titleKey))}
-              onKeyDown={(e) => { if (e.key === 'Enter') openWhatsApp(t(exp.titleKey)); }}
+              onClick={() => open(exp)}
+              onKeyDown={(e) => { if (e.key === 'Enter') open(exp); }}
             >
               <div className="relative aspect-[4/3] overflow-hidden">
-                <PhotoCarousel images={exp.images} alt={t(exp.titleKey)} />
+                <PhotoCarousel images={exp.images} alt={title(exp)} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 {exp.featured && (
                   <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                    {t('exp.comboBadge')}
+                    {exp.href ? '¡Estás invitado!' : t('exp.comboBadge')}
                   </span>
                 )}
                 <div className="absolute bottom-3 left-3 flex gap-2">
@@ -128,7 +138,7 @@ const RecommendationsSection = () => {
               </div>
               <CardContent className="p-6 space-y-4 flex flex-col flex-1">
                 <h3 className="text-xl font-heading font-semibold text-foreground">
-                  {t(exp.titleKey)}
+                  {title(exp)}
                 </h3>
                 {exp.langs && (
                   <p className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
@@ -136,7 +146,7 @@ const RecommendationsSection = () => {
                     {exp.langs}
                   </p>
                 )}
-                <p className="text-muted-foreground text-sm flex-1">{t(exp.descKey)}</p>
+                <p className="text-muted-foreground text-sm flex-1">{exp.desc ?? t(exp.descKey)}</p>
                 <Button
                   variant="outline"
                   size="sm"
@@ -144,7 +154,7 @@ const RecommendationsSection = () => {
                   tabIndex={-1}
                 >
                   <MessageCircle className="w-4 h-4 mr-2" />
-                  {t('exp.bookNow')}
+                  {exp.href ? 'Ver invitación' : t('exp.bookNow')}
                 </Button>
               </CardContent>
             </Card>

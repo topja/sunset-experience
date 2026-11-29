@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
 
-const SHOW_EXPERIENCES = false; // poner true para volver a mostrar las experiencias
+const SHOW_EXPERIENCES = true; // poner true para volver a mostrar las experiencias
 
 const Navigation = () => {
   const { language, setLanguage, t } = useLanguage();
