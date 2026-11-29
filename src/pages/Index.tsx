@@ -1,7 +1,7 @@
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import Navigation from '@/components/Navigation';
 import StorySection from '@/components/StorySection';
-import RecommendationsSection from '@/components/RecommendationsSection';
+// import RecommendationsSection from '@/components/RecommendationsSection';
 import ReviewsSection from '@/components/ReviewsSection';
 import StaysSection from '@/components/StaysSection';
 import VideoSection from '@/components/VideoSection';
@@ -17,7 +17,8 @@ const Index = () => {
         <StorySection />
         <VideoSection />
         <ReviewsSection />
-        <RecommendationsSection />
+        {/* Experiencias desactivadas por ahora: descomentar para volver a mostrarlas */}
+        {/* <RecommendationsSection /> */}
         <StaysSection />
         <GuideSection />
         <ContactSection />
