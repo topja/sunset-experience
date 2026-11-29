@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
+import { Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
 import parrilla from '@/assets/combo-parrilla.jpg';
@@ -60,6 +60,7 @@ const Cumple = () => {
           <Item icon={CalendarDays} title="Cuándo">
             <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Sábado 26 de diciembre</p>
             <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 24:00 hrs</p>
+            <p className="flex items-center gap-2"><Sunset className="w-4 h-4" /> Cantaremos el cumpleaños al atardecer 🎂</p>
           </Item>
 
           <Item icon={MapPin} title="Dónde">
