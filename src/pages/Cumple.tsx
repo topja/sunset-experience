@@ -13,9 +13,9 @@ const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=20
 const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Cumpleaños en El Quisco 🎂')}&dates=20261226T120000/20261226T220000&ctz=America/Santiago&location=${encodeURIComponent(DIRECCION + ', Chile')}&details=${encodeURIComponent('¡No olvides tu traje de baño, habrá piscina! Invitación: https://sunsetexperience.cl/cumple')}`;
 const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 const REGALOS = [
-  'Un vino o espumante para brindar al atardecer',
-  'Algo rico para la parrilla o para picar',
-  'O simplemente tu presencia: es el mejor regalo',
+  'Vinos 🍷',
+  'Cervezas 🍺',
+  'Calcetas de lana de cordero 🧦',
 ];
 
 const Cumple = () => {
@@ -81,7 +81,8 @@ const Cumple = () => {
 
         </div>
         <div className="space-y-5">
-          <Item icon={Gift} title="Si me quieres regalar algo">
+          <Item icon={Gift} title="Regalos">
+            <p>No te compliques: con tu presencia es más que suficiente. Pero si me quieres regalar algo, acepto:</p>
             <ul className="list-disc pl-5 space-y-1">
               {REGALOS.map((r) => <li key={r}>{r}</li>)}
             </ul>
