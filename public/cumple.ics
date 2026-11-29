@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sunset Experience//Cumple//ES
+BEGIN:VEVENT
+UID:cumple-20261226@sunsetexperience.cl
+DTSTAMP:20261129T120000Z
+DTSTART;TZID=America/Santiago:20261226T120000
+DTEND;TZID=America/Santiago:20261226T220000
+SUMMARY:Cumpleaños en El Quisco 🎂
+LOCATION:Sendero Morgan 293\, El Quisco\, Chile
+DESCRIPTION:¡No olvides tu traje de baño\, habrá piscina! Invitación: https://sunsetexperience.cl/cumple
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es el cumpleaños 🎂
+END:VALARM
+END:VEVENT
+END:VCALENDAR

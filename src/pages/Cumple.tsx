@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
+import { ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
 import parrilla from '@/assets/combo-parrilla.jpg';
@@ -10,6 +10,7 @@ import ceviche from '@/assets/combo-ceviche.jpg';
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
 const WHATSAPP = '56991748857';
 const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2';
+const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Cumpleaños en El Quisco 🎂')}&dates=20261226T120000/20261226T220000&ctz=America/Santiago&location=${encodeURIComponent(DIRECCION + ', Chile')}&details=${encodeURIComponent('¡No olvides tu traje de baño, habrá piscina! Invitación: https://sunsetexperience.cl/cumple')}`;
 const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 const REGALOS = [
   'Un vino o espumante para brindar al atardecer',
@@ -35,19 +36,28 @@ const Cumple = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="relative min-h-[70vh] flex items-end overflow-hidden">
-        <img src={hosts} alt="Nicole y Top al atardecer" className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
-        <Link to="/" className="absolute top-5 left-5 z-10 inline-flex items-center gap-2 text-sm text-white/90 bg-black/30 backdrop-blur px-3 py-1.5 rounded-full hover:bg-black/50">
-          <ArrowLeft className="w-4 h-4" /> Sunset Experience
-        </Link>
-        <div className="relative z-10 container mx-auto px-4 pb-12 max-w-5xl text-white">
+      <header className="grid md:grid-cols-2 bg-[#12303f] text-white">
+        <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[75vh] md:order-2">
+          <img src={hosts} alt="Nicole y Top al atardecer" className="absolute inset-0 w-full h-full object-cover object-[45%_35%]" />
+          <Link to="/" className="absolute top-5 left-5 z-10 inline-flex items-center gap-2 text-sm text-white/90 bg-black/40 backdrop-blur px-3 py-1.5 rounded-full hover:bg-black/60 md:hidden">
+            <ArrowLeft className="w-4 h-4" /> Sunset Experience
+          </Link>
+        </div>
+        <div className="flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-10 md:order-1 bg-gradient-to-br from-[#12303f] via-[#1d4a5e] to-[#c8643f]">
+          <Link to="/" className="hidden md:inline-flex self-start items-center gap-2 text-sm text-white/80 hover:text-white mb-10">
+            <ArrowLeft className="w-4 h-4" /> Sunset Experience
+          </Link>
           <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · El Quisco</p>
-          <h1 className="text-4xl sm:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
-          <p className="text-lg sm:text-xl text-white/90 max-w-2xl">Será una celebración para disfrutar, compartir y pasarlo bien. Piscina, playa y el atardecer frente al mar.</p>
-          <Button asChild size="lg" className="mt-6">
-            <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
-          </Button>
+          <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
+          <p className="text-lg text-white/90 max-w-xl">Será una celebración para disfrutar, compartir y pasarlo bien. Piscina, playa y el atardecer frente al mar.</p>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <Button asChild size="lg">
+              <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-5 h-5 mr-2" /> Agregar al calendario</a>
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -97,6 +107,11 @@ const Cumple = () => {
             <Button asChild size="lg" variant="secondary">
               <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar por WhatsApp</a>
             </Button>
+            <p className="text-sm text-primary-foreground/90 pt-2">Y guárdalo en tu calendario:</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Button asChild size="sm" variant="secondary"><a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-4 h-4 mr-2" /> Google Calendar</a></Button>
+              <Button asChild size="sm" variant="secondary"><a href={`${import.meta.env.BASE_URL}cumple.ics`} download="cumpleanos-26-diciembre.ics"><CalendarPlus className="w-4 h-4 mr-2" /> iPhone / Outlook</a></Button>
+            </div>
           </div>
         </div>
       </div>
