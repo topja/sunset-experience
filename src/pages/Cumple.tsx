@@ -49,7 +49,6 @@ const Cumple = () => {
           </Link>
           <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · El Quisco</p>
           <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
-          <p className="text-lg text-white/90 max-w-xl">Será una celebración para disfrutar, compartir y pasarlo bien. Piscina, playa y el atardecer frente al mar.</p>
           <div className="flex flex-wrap gap-3 mt-6">
             <Button asChild size="lg">
               <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
