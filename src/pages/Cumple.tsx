@@ -10,7 +10,7 @@ import ceviche from '@/assets/combo-ceviche.jpg';
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
 const WHATSAPP = '56991748857';
 const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2';
-const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Cumpleaños en El Quisco 🎂')}&dates=20261226T120000/20261226T230000&ctz=America/Santiago&location=${encodeURIComponent(DIRECCION + ', Chile')}&details=${encodeURIComponent('¡No olvides tu traje de baño, habrá piscina! Invitación: https://sunsetexperience.cl/cumple')}`;
+const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Cumpleaños en El Quisco 🎂')}&dates=20261226T120000/20261227T000000&ctz=America/Santiago&location=${encodeURIComponent(DIRECCION + ', Chile')}&details=${encodeURIComponent('¡No olvides tu traje de baño, habrá piscina! Invitación: https://sunsetexperience.cl/cumple')}`;
 const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 
 const Cumple = () => {
@@ -42,7 +42,7 @@ const Cumple = () => {
           <Link to="/" className="hidden md:inline-flex self-start items-center gap-2 text-sm text-white/80 hover:text-white mb-10">
             <ArrowLeft className="w-4 h-4" /> Sunset Experience
           </Link>
-          <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · 12:00 a 23:00 hrs · El Quisco</p>
+          <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · 12:00 a 24:00 hrs · El Quisco</p>
           <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
           <div className="flex flex-wrap gap-3 mt-6">
             <Button asChild size="lg">
@@ -59,7 +59,7 @@ const Cumple = () => {
         <div className="space-y-5">
           <Item icon={CalendarDays} title="Cuándo">
             <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Sábado 26 de diciembre</p>
-            <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 23:00 hrs</p>
+            <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 24:00 hrs</p>
           </Item>
 
           <Item icon={MapPin} title="Dónde">
