@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
-import { Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
+import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
 import parrilla from '@/assets/combo-parrilla.jpg';
 import terraza from '@/assets/sunset-terraza.jpg';
 import ceviche from '@/assets/combo-ceviche.jpg';
+import mapaTurbus from '@/assets/mapa-turbus.jpg';
 
 // ✏️ Datos de la invitación: cambia aquí la dirección, los regalos o el WhatsApp.
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
 const WHATSAPP = '56991748857';
 const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2';
 const GCAL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Cumpleaños en El Quisco 🎂')}&dates=20261226T120000/20261227T000000&ctz=America/Santiago&location=${encodeURIComponent(DIRECCION + ', Chile')}&details=${encodeURIComponent('¡No olvides tu traje de baño, habrá piscina! Invitación: https://sunsetexperience.cl/cumple')}`;
+const RUTA_BUS = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Terminal de Buses Turbus, El Quisco, Chile')}&destination=${encodeURIComponent(DIRECCION + ', Chile')}&travelmode=walking`;
 const RIU_TAI = 'https://www.resortriu-tai.cl/#cotizar';
 
 // ✏️ Link del formulario de Google para confirmar (vacío = se usa WhatsApp)
@@ -72,6 +74,14 @@ const Cumple = () => {
             <div className="flex flex-wrap gap-2">
               <Button asChild size="sm" variant="outline"><a href={mapa} target="_blank" rel="noopener">Abrir en Google Maps</a></Button>
               <Button asChild size="sm" variant="outline"><a href={waze} target="_blank" rel="noopener">Abrir en Waze</a></Button>
+            </div>
+            <div className="pt-3 border-t border-border">
+              <p className="flex items-center gap-2 text-foreground font-medium"><Bus className="w-4 h-4" /> ¿Vienes en bus?</p>
+              <p className="text-sm mt-1">Bájate en el Terminal de Buses Turbus de El Quisco. La casa queda a solo 450 m, unos 6 minutos caminando por calle La Marina hacia el mar, y luego a la izquierda por Los Corsarios.</p>
+              <a href={RUTA_BUS} target="_blank" rel="noopener" className="block mt-3">
+                <img src={mapaTurbus} alt="Ruta caminando desde el Terminal Turbus hasta la casa: 450 m, 6 minutos" loading="lazy" className="w-full rounded-xl border border-border" />
+              </a>
+              <Button asChild size="sm" variant="outline" className="mt-3"><a href={RUTA_BUS} target="_blank" rel="noopener">Ver ruta caminando desde el terminal</a></Button>
             </div>
           </Item>
 
