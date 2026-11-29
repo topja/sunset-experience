@@ -19,14 +19,14 @@ import nerudaNobel from '@/assets/neruda-nobel.jpg';
 import nerudaNobel2 from '@/assets/neruda-nobel-2.jpg';
 import nerudaNobel3 from '@/assets/neruda-nobel-3.jpg';
 import nerudaNobel4 from '@/assets/neruda-nobel-4.jpg';
-import cumpleCard from '@/assets/cumple-card.jpg';
+import cumpleHosts from '@/assets/hosts-image.jpg';
 import { useNavigate } from 'react-router-dom';
 
 type Exp = { titleKey: string; descKey: string; images: string[]; duration: string; featured?: boolean; langs?: string; hidden?: boolean; title?: string; desc?: string; href?: string };
 
 // hidden: true = experiencia desactivada por ahora (no se muestra)
 const allExperiences: Exp[] = [
-  { titleKey: '', descKey: '', title: 'Mi cumpleaños 🎂', desc: 'Sábado 26 de diciembre, desde mediodía. Piscina, playa y atardecer. Toca aquí para ver la dirección, qué traer y confirmar tu asistencia.', images: [cumpleCard], duration: 'Sáb 26 dic · 12:00', featured: true, href: '/cumple' },
+  { titleKey: '', descKey: '', title: 'Mi cumpleaños 🎂', desc: 'Sábado 26 de diciembre, desde mediodía. Piscina, playa y atardecer. Toca aquí para ver la dirección, qué traer y confirmar tu asistencia.', images: [cumpleHosts, sunsetPareja, sunsetFamilia], duration: 'Sáb 26 dic · 12:00', featured: true, href: '/cumple' },
   { hidden: true, titleKey: 'exp.lunch', descKey: 'exp.lunchDesc', images: [lunchMesa, lunchSalmon, lunchBrindis, lunchImage], duration: '13:00 – 16:00' },
   { hidden: true, titleKey: 'exp.sundowner', descKey: 'exp.sundownerDesc', images: [sunsetTerraza, sunsetFamilia, sunsetParrilla, sunsetMar, sunsetAmigos, sunsetPareja], duration: '16:00 – 20:30' },
   { hidden: true, titleKey: 'exp.combo', descKey: 'exp.comboDesc', images: [comboParrilla, comboCeviche], duration: '13:00 – 20:30', featured: true },

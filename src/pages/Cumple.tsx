@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import invitacion from '@/assets/cumple-invitacion.jpg';
+import hosts from '@/assets/hosts-image.jpg';
+import pareja from '@/assets/sunset-pareja.jpg';
+import familia from '@/assets/sunset-familia.jpg';
+import amigos from '@/assets/sunset-amigos.jpg';
 
 // ✏️ Datos de la invitación: cambia aquí la dirección, los regalos o el WhatsApp.
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
 const WHATSAPP = '56991748857';
+const RIU_TAI = 'https://www.booking.com/hotel/cl/resort-riu-tai-el-quisco1.es.html?checkin=2026-12-26&checkout=2026-12-27&group_adults=2';
 const REGALOS = [
   'Un vino o espumante para brindar al atardecer',
   'Algo rico para la parrilla o para picar',
@@ -30,18 +34,24 @@ const Cumple = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-6 max-w-5xl">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+      <header className="relative min-h-[70vh] flex items-end overflow-hidden">
+        <img src={hosts} alt="Nicole y Top al atardecer" className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+        <Link to="/" className="absolute top-5 left-5 z-10 inline-flex items-center gap-2 text-sm text-white/90 bg-black/30 backdrop-blur px-3 py-1.5 rounded-full hover:bg-black/50">
           <ArrowLeft className="w-4 h-4" /> Sunset Experience
         </Link>
-      </div>
+        <div className="relative z-10 container mx-auto px-4 pb-12 max-w-5xl text-white">
+          <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · El Quisco</p>
+          <h1 className="text-4xl sm:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
+          <p className="text-lg sm:text-xl text-white/90 max-w-2xl">Será una celebración para disfrutar, compartir y pasarlo bien. Piscina, playa y el atardecer frente al mar.</p>
+          <Button asChild size="lg" className="mt-6">
+            <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
+          </Button>
+        </div>
+      </header>
 
-      <div className="container mx-auto px-4 pb-16 max-w-5xl grid md:grid-cols-2 gap-8 items-start">
-        <img src={invitacion} alt="Invitación a mi cumpleaños, sábado 26 de diciembre" className="w-full rounded-2xl shadow-lg md:sticky md:top-6" />
-
+      <div className="container mx-auto px-4 py-12 max-w-5xl grid md:grid-cols-2 gap-6">
         <div className="space-y-5">
-          <h1 className="text-3xl sm:text-4xl font-heading font-bold text-foreground">¡Te invito a mi cumpleaños! 🎂</h1>
-
           <Item icon={CalendarDays} title="Cuándo">
             <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Sábado 26 de diciembre</p>
             <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> A contar de mediodía</p>
@@ -59,6 +69,8 @@ const Cumple = () => {
             <p>Traje de baño y toalla: ¡habrá piscina! También bloqueador y algo abrigado para el atardecer.</p>
           </Item>
 
+        </div>
+        <div className="space-y-5">
           <Item icon={Gift} title="Si me quieres regalar algo">
             <ul className="list-disc pl-5 space-y-1">
               {REGALOS.map((r) => <li key={r}>{r}</li>)}
@@ -66,8 +78,11 @@ const Cumple = () => {
           </Item>
 
           <Item icon={BedDouble} title="¿Te quedas el fin de semana?">
-            <p>Avísame y te ayudo a buscar alojamiento en la playa.</p>
-            <Button asChild size="sm" variant="outline"><a href={alojamiento} target="_blank" rel="noopener">Pedir ayuda con alojamiento</a></Button>
+            <p>Una buena opción cerca es el <strong className="text-foreground">Resort Riu Tai</strong> (Av. Isidoro Dubournais 1571, El Quisco), con piscina y a pasos de la playa. O avísame y te ayudo a buscar otro alojamiento.</p>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="sm"><a href={RIU_TAI} target="_blank" rel="noopener">Reservar en Riu Tai</a></Button>
+              <Button asChild size="sm" variant="outline"><a href={alojamiento} target="_blank" rel="noopener">Pedir ayuda con alojamiento</a></Button>
+            </div>
           </Item>
 
           <div className="rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
@@ -78,6 +93,15 @@ const Cumple = () => {
           </div>
         </div>
       </div>
+
+      <section className="container mx-auto px-4 pb-16 max-w-5xl">
+        <h2 className="text-2xl font-heading font-semibold text-foreground mb-4 text-center">Nos vemos frente al mar 🌅</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {[pareja, familia, amigos].map((src, i) => (
+            <img key={src} src={src} alt="Atardeceres en El Quisco" loading="lazy" className={`w-full aspect-[4/3] object-cover rounded-xl ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
