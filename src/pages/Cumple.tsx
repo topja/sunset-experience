@@ -9,6 +9,7 @@ import amigos from '@/assets/sunset-amigos.jpg';
 // ✏️ Datos de la invitación: cambia aquí la dirección, los regalos o el WhatsApp.
 const DIRECCION = 'Sendero Morgan 293, El Quisco';
 const WHATSAPP = '56991748857';
+const AIRBNB_QUISCO = 'https://www.airbnb.cl/s/El-Quisco--Chile/homes?checkin=2026-12-26&checkout=2026-12-27&adults=2';
 const RIU_TAI = 'https://www.booking.com/hotel/cl/resort-riu-tai-el-quisco1.es.html?checkin=2026-12-26&checkout=2026-12-27&group_adults=2';
 const REGALOS = [
   'Un vino o espumante para brindar al atardecer',
@@ -81,8 +82,14 @@ const Cumple = () => {
             <p>Una buena opción cerca es el <strong className="text-foreground">Resort Riu Tai</strong> (Av. Isidoro Dubournais 1571, El Quisco), con piscina y a pasos de la playa. O avísame y te ayudo a buscar otro alojamiento.</p>
             <div className="flex flex-wrap gap-2">
               <Button asChild size="sm"><a href={RIU_TAI} target="_blank" rel="noopener">Reservar en Riu Tai</a></Button>
+              <Button asChild size="sm" variant="outline"><a href={AIRBNB_QUISCO} target="_blank" rel="noopener">Ver Airbnb en El Quisco</a></Button>
               <Button asChild size="sm" variant="outline"><a href={alojamiento} target="_blank" rel="noopener">Pedir ayuda con alojamiento</a></Button>
             </div>
+            <p className="pt-2 text-sm">Nuestros departamentos en El Tabo, a 10 minutos:</p>
+            <ul className="text-sm space-y-1">
+              <li><a className="text-primary underline" href="https://www.airbnb.cl/rooms/753469374767232802?check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">Departamento 1 · 4,98★ (92 reseñas)</a></li>
+              <li><a className="text-primary underline" href="https://www.airbnb.cl/rooms/1540725200520898894?check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">Departamento 2 · 5,0★ (24 reseñas)</a></li>
+            </ul>
           </Item>
 
           <div className="rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
