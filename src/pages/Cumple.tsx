@@ -60,7 +60,7 @@ const Cumple = () => {
           <Item icon={CalendarDays} title="Cuándo">
             <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Sábado 26 de diciembre</p>
             <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 24:00 hrs</p>
-            <p className="flex items-center gap-2"><Sunset className="w-4 h-4" /> Cantaremos el cumpleaños al atardecer 🎂</p>
+            <p className="flex items-center gap-2"><Sunset className="w-4 h-4" /> Cantaremos el cumpleaños al atardecer, aprox. a las 20:30 🎂</p>
           </Item>
 
           <Item icon={MapPin} title="Dónde">
