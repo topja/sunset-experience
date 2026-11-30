@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, Gift, BedDouble, MessageCircle, Waves } from 'lucide-react';
+import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
 import parrilla from '@/assets/combo-parrilla.jpg';
@@ -91,11 +91,6 @@ const Cumple = () => {
 
         </div>
         <div className="space-y-5">
-          <Item icon={Gift} title="Regalos">
-            <p>No te compliques: con tu presencia es más que suficiente.</p>
-            <p>Si quieres traer algo, trae tu trago preferido para compartirlo con los que estarán acá 🍷🍺</p>
-            <p>Y si igual quieres traerme algo, acepto calcetas de lana de oveja: las usamos para andar dentro de la casa 🧦</p>
-          </Item>
 
           <Item icon={BedDouble} title="¿Te quedas el fin de semana?">
             <p>Una buena opción cerca es el <strong className="text-foreground">Resort Riu Tai</strong> que queda a pasos de la casa, con piscina y cerca de la playa. O avísame y te ayudo a buscar otro alojamiento.</p>
