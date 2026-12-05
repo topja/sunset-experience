@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 let html = readFileSync('dist/index.html', 'utf8');
 const title = '¡Te invito a mi cumpleaños! 🎂';
-const desc = 'Sábado 26 de diciembre, de 12:00 a 24:00 hrs en El Quisco. Piscina, playa y atardecer frente al mar. Confirma tu asistencia aquí.';
+const desc = 'Sábado 26 de diciembre, de 12:00 a 00:00 hrs en El Quisco. Piscina, playa y atardecer frente al mar. Confirma tu asistencia aquí.';
 const img = 'https://sunsetexperience.cl/og-cumple.jpg';
 const url = 'https://sunsetexperience.cl/cumple/';
 html = html

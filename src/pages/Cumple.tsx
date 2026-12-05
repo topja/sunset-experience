@@ -48,7 +48,7 @@ const Cumple = () => {
           <Link to="/" className="hidden md:inline-flex self-start items-center gap-2 text-sm text-white/80 hover:text-white mb-10">
             <ArrowLeft className="w-4 h-4" /> Sunset Experience
           </Link>
-          <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · 12:00 a 24:00 hrs · El Quisco · Solo +18</p>
+          <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · 12:00 a 00:00 hrs · El Quisco · Solo +18</p>
           <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
           <div className="flex flex-wrap gap-3 mt-6">
             <Button asChild size="lg">
@@ -65,7 +65,7 @@ const Cumple = () => {
         <div className="space-y-5">
           <Item icon={CalendarDays} title="Cuándo">
             <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Sábado 26 de diciembre</p>
-            <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 24:00 hrs</p>
+            <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 00:00 hrs (medianoche)</p>
             <p className="flex items-center gap-2"><Sunset className="w-4 h-4" /> Cantaremos el cumpleaños al atardecer, entre las 20:00 y las 20:30 🎂</p>
             <p className="flex items-center gap-2 font-medium text-foreground">🔞 Celebración solo para mayores de 18 años</p>
           </Item>

@@ -26,7 +26,7 @@ type Exp = { titleKey: string; descKey: string; images: string[]; duration: stri
 
 // hidden: true = experiencia desactivada por ahora (no se muestra)
 const allExperiences: Exp[] = [
-  { titleKey: '', descKey: '', title: 'Mi cumpleaños 🎂', desc: 'Sábado 26 de diciembre, de 12:00 a 24:00 hrs. Piscina, playa y atardecer. Toca aquí para ver la dirección, qué traer y confirmar tu asistencia.', images: [cumpleHosts, sunsetPareja], duration: 'Sáb 26 dic · 12:00–24:00', featured: true, href: '/cumple' },
+  { titleKey: '', descKey: '', title: 'Mi cumpleaños 🎂', desc: 'Sábado 26 de diciembre, de 12:00 a 00:00 hrs. Piscina, playa y atardecer. Toca aquí para ver la dirección, qué traer y confirmar tu asistencia.', images: [cumpleHosts, sunsetPareja], duration: 'Sáb 26 dic · 12:00–00:00', featured: true, href: '/cumple' },
   { hidden: true, titleKey: 'exp.lunch', descKey: 'exp.lunchDesc', images: [lunchMesa, lunchSalmon, lunchBrindis, lunchImage], duration: '13:00 – 16:00' },
   { hidden: true, titleKey: 'exp.sundowner', descKey: 'exp.sundownerDesc', images: [sunsetTerraza, sunsetFamilia, sunsetParrilla, sunsetMar, sunsetAmigos, sunsetPareja], duration: '16:00 – 20:30' },
   { hidden: true, titleKey: 'exp.combo', descKey: 'exp.comboDesc', images: [comboParrilla, comboCeviche], duration: '13:00 – 20:30', featured: true },
