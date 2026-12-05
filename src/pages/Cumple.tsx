@@ -108,7 +108,7 @@ const Cumple = () => {
           </Item>
 
           <div className="rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
-            <p className="text-lg font-semibold">Confirma tu asistencia hasta el 5 de diciembre</p>
+            <p className="text-lg font-semibold">Confirma tu asistencia hasta el martes 8 de diciembre</p>
             <Button asChild size="lg" variant="secondary">
               <a href={confirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> {FORM_URL ? 'Confirmar asistencia' : 'Confirmar por WhatsApp'}</a>
             </Button>
