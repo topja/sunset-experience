@@ -49,6 +49,7 @@ const Cumple = () => {
           </Link>
           <p className="uppercase tracking-[0.2em] text-sm text-white/80 mb-3">Sábado 26 de diciembre · 12:00 a 00:00 hrs · El Quisco · Celebración solo para adultos</p>
           <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
+          <p className="text-lg text-white/90">Hay dos bloques de ingreso: <strong className="text-white">almuerzo</strong>, llegando entre 12:00 y 14:00, o <strong className="text-white">tarde</strong>, llegando entre 17:30 y 19:00.</p>
           <div className="flex flex-wrap gap-3 mt-6">
             <Button asChild size="lg">
               <a href="#confirmar"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
@@ -65,6 +66,7 @@ const Cumple = () => {
           <Item icon={CalendarDays} title="Cuándo">
             <p className="flex items-center gap-2"><CalendarDays className="w-4 h-4" /> Sábado 26 de diciembre</p>
             <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> De 12:00 (mediodía) a 00:00 hrs (medianoche)</p>
+            <p className="flex items-center gap-2"><Clock className="w-4 h-4" /> Ingreso: almuerzo de 12:00 a 14:00 o tarde de 17:30 a 19:00</p>
             <p className="flex items-center gap-2"><Sunset className="w-4 h-4" /> Cantaremos el cumpleaños al atardecer, entre las 20:00 y las 20:30 🎂</p>
             <p className="flex items-center gap-2 font-medium text-foreground">🥂 Celebración solo para adultos</p>
           </Item>
@@ -114,7 +116,7 @@ const Cumple = () => {
                 <a href={confirmarEn('Cuéntame para el almuerzo (llego entre 12:00 y 14:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Almuerzo · llego entre 12:00 y 14:00</a>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <a href={confirmarEn('Cuéntame para la tarde (llego entre 17:00 y 19:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Tarde · llego entre 17:00 y 19:00</a>
+                <a href={confirmarEn('Cuéntame para la tarde (llego entre 17:30 y 19:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Tarde · llego entre 17:30 y 19:00</a>
               </Button>
             </div>
             <p className="text-sm text-primary-foreground/90">¿Necesitas llegar más tarde? <a className="underline font-medium" href={llegoTarde} target="_blank" rel="noopener">Escríbeme y coordinamos</a></p>
