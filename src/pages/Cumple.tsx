@@ -46,7 +46,6 @@ const Cumple = () => {
   const confirmarEn = (bloque: string) =>
     `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\n${bloque}\nVoy con: `)}`;
   const llegoTarde = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\nNecesito llegar después de las 19:00, ¿coordinamos?\nVoy con: ')}`;
-  const yoLoRegalo = (nombre: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola! Para tu cumpleaños yo te regalo: ${nombre} 🎁`)}`;
   const alojamiento = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Me gustaría quedarme el fin de semana del cumpleaños, ¿me ayudas con alojamiento? 🏖️')}`;
 
 
@@ -138,7 +137,7 @@ const Cumple = () => {
               <DialogContent className="max-h-[85vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>Lista de deseos 🎁</DialogTitle>
-                  <DialogDescription>Lo más importante es que vengas, no te compliques 😊 Si quieres regalarme algo, avísame por WhatsApp para que no se repita.</DialogDescription>
+                  <DialogDescription>Lo más importante es que vengas, no te compliques 😊 Si quieres darme un gusto, acá van algunas ideas.</DialogDescription>
                 </DialogHeader>
                 <ul className="space-y-3">
                   {DESEOS.map((d) => (
@@ -149,7 +148,6 @@ const Cumple = () => {
                         <p className="text-sm font-medium mt-2">Ya reservado ✓</p>
                       ) : (
                         <div className="flex flex-wrap gap-2 mt-2">
-                          <Button asChild size="sm"><a href={yoLoRegalo(d.nombre)} target="_blank" rel="noopener"><MessageCircle className="w-4 h-4 mr-1" /> Yo lo regalo</a></Button>
                           <Button asChild size="sm" variant="outline"><a href={`https://listado.mercadolibre.cl/${encodeURIComponent(d.buscar.replace(/ /g, '-'))}`} target="_blank" rel="noopener">Ver ideas</a></Button>
                         </div>
                       )}
