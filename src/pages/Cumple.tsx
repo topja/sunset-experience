@@ -28,16 +28,14 @@ const Item = ({ icon: Icon, title, children }: { icon: typeof MapPin; title: str
 
 // ✏️ Lista de deseos. Para marcar algo como regalado, cambia reservado: false → true
 const DESEOS = [
-  { emoji: '👒', nombre: 'Sombreros playeros', nota: '¡Los estoy coleccionando!', buscar: 'sombrero playero', reservado: false },
-  { emoji: '🧦', nombre: 'Calcetas de lana de oveja', nota: 'Para andar en la casa, me encantan', buscar: 'calcetas lana de oveja', reservado: false },
-  { emoji: '🕶️', nombre: 'Gafas de sol', nota: '', buscar: 'gafas de sol', reservado: false },
-  { emoji: '🚙', nombre: 'Aromas para la camioneta', nota: '', buscar: 'aromatizante auto', reservado: false },
-  { emoji: '🌵', nombre: 'Suculentas', nota: 'Para plantar alrededor de la piscina', buscar: 'suculentas', reservado: false },
-  { emoji: '🔥', nombre: 'Implementos parrilleros', nota: 'Pinzas, tabla para picar, delantal…', buscar: 'set parrillero', reservado: false },
-  { emoji: '💡', nombre: 'Guirnalda de luces para la terraza', nota: 'Para las noches en la casa nueva', buscar: 'guirnalda luces exterior', reservado: false },
-  { emoji: '🏖️', nombre: 'Toallas de piscina', nota: '', buscar: 'toalla de playa', reservado: false },
-  { emoji: '🥂', nombre: 'Copas para el atardecer', nota: 'De vino o espumante', buscar: 'copas de vino', reservado: false },
-  { emoji: '🛋️', nombre: 'Cojines o mantas para la terraza', nota: '', buscar: 'cojines exterior', reservado: false },
+  { emoji: '👒', nombre: 'Sombreros playeros', nota: '¡Los estoy coleccionando!', reservado: false },
+  { emoji: '🧦', nombre: 'Calcetas de lana de oveja', nota: 'Para andar en la casa, me encantan', reservado: false },
+  { emoji: '🕶️', nombre: 'Gafas de sol', nota: '', reservado: false },
+  { emoji: '👕', nombre: 'Guayaberas', nota: 'Talla L', reservado: false },
+  { emoji: '🚙', nombre: 'Aromas para la camioneta', nota: '', reservado: false },
+  { emoji: '🌵', nombre: 'Suculentas', nota: 'Para plantar alrededor de la piscina', reservado: false },
+  { emoji: '🔥', nombre: 'Implementos parrilleros', nota: 'Pinzas, tabla para picar, delantal…', reservado: false },
+  { emoji: '🏖️', nombre: 'Toallas de piscina', nota: '', reservado: false },
 ];
 
 const Cumple = () => {
@@ -144,13 +142,7 @@ const Cumple = () => {
                     <li key={d.nombre} className={`rounded-xl border p-3 ${d.reservado ? 'opacity-50' : ''}`}>
                       <p className="font-medium text-foreground">{d.emoji} {d.nombre}</p>
                       {d.nota && <p className="text-sm text-muted-foreground">{d.nota}</p>}
-                      {d.reservado ? (
-                        <p className="text-sm font-medium mt-2">Ya reservado ✓</p>
-                      ) : (
-                        <div className="flex flex-wrap gap-2 mt-2">
-                          <Button asChild size="sm" variant="outline"><a href={`https://listado.mercadolibre.cl/${encodeURIComponent(d.buscar.replace(/ /g, '-'))}`} target="_blank" rel="noopener">Ver ideas</a></Button>
-                        </div>
-                      )}
+                      {d.reservado && <p className="text-sm font-medium mt-2">Ya reservado ✓</p>}
                     </li>
                   ))}
                 </ul>
