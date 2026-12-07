@@ -120,6 +120,7 @@ const Cumple = () => {
               <li><a className="text-primary underline" href="https://www.airbnb.cl/rooms/753469374767232802?check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">Departamento 1 · 4,98★ (92 reseñas)</a></li>
               <li><a className="text-primary underline" href="https://www.airbnb.cl/rooms/1540725200520898894?check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">Departamento 2 · 5,0★ (24 reseñas)</a></li>
             </ul>
+            <p className="pt-2 text-sm">En el peor de los casos, si no consigues alojamiento y no te molesta dormir en un sillón o en el pasto por ahí 😅, obvio te puedes quedar en la casa. <a className="text-primary underline" href={alojamiento} target="_blank" rel="noopener">Eso sí, avísame</a>.</p>
           </Item>
 
           <Item icon={Shirt} title="Dress code: playero 🏖️">
