@@ -108,13 +108,13 @@ const Cumple = () => {
 
           <div id="confirmar" className="scroll-mt-6 rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
             <p className="text-lg font-semibold">Confirma tu asistencia hasta el martes 8 de diciembre</p>
-            <p className="text-sm text-primary-foreground/90">Para recibirlos bien, elige en qué bloque llegas 😉</p>
+            <p className="text-sm text-primary-foreground/90">¿Te contabilizo para el almuerzo o para la tarde? 😉</p>
             <div className="flex flex-col gap-2">
               <Button asChild size="lg" variant="secondary">
-                <a href={confirmarEn('Llego en el bloque del almuerzo (12:00 a 16:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Llego de 12:00 a 16:00</a>
+                <a href={confirmarEn('Cuéntame para el almuerzo (llego entre 12:00 y 14:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Almuerzo · llego entre 12:00 y 14:00</a>
               </Button>
               <Button asChild size="lg" variant="secondary">
-                <a href={confirmarEn('Llego en el bloque de la tarde (17:00 a 19:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Llego de 17:00 a 19:00</a>
+                <a href={confirmarEn('Cuéntame para la tarde (llego entre 17:00 y 19:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Tarde · llego entre 17:00 y 19:00</a>
               </Button>
             </div>
             <p className="text-sm text-primary-foreground/90">¿Necesitas llegar más tarde? <a className="underline font-medium" href={llegoTarde} target="_blank" rel="noopener">Escríbeme y coordinamos</a></p>
