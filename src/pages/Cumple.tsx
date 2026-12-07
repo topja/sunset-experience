@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, BedDouble, MessageCircle, Waves, Shirt } from 'lucide-react';
+import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, BedDouble, MessageCircle, Waves, Shirt, Gift } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import hosts from '@/assets/hosts-image.jpg';
 import parrilla from '@/assets/combo-parrilla.jpg';
 import terraza from '@/assets/sunset-terraza.jpg';
@@ -25,12 +26,27 @@ const Item = ({ icon: Icon, title, children }: { icon: typeof MapPin; title: str
   </div>
 );
 
+// ✏️ Lista de deseos. Para marcar algo como regalado, cambia reservado: false → true
+const DESEOS = [
+  { emoji: '👒', nombre: 'Sombreros playeros', nota: '¡Los estoy coleccionando!', buscar: 'sombrero playero', reservado: false },
+  { emoji: '🧦', nombre: 'Calcetas de lana de oveja', nota: 'Para andar en la casa, me encantan', buscar: 'calcetas lana de oveja', reservado: false },
+  { emoji: '🕶️', nombre: 'Gafas de sol', nota: '', buscar: 'gafas de sol', reservado: false },
+  { emoji: '🚙', nombre: 'Aromas para la camioneta', nota: '', buscar: 'aromatizante auto', reservado: false },
+  { emoji: '🌵', nombre: 'Suculentas', nota: 'Para plantar alrededor de la piscina', buscar: 'suculentas', reservado: false },
+  { emoji: '🔥', nombre: 'Implementos parrilleros', nota: 'Pinzas, tabla para picar, delantal…', buscar: 'set parrillero', reservado: false },
+  { emoji: '💡', nombre: 'Guirnalda de luces para la terraza', nota: 'Para las noches en la casa nueva', buscar: 'guirnalda luces exterior', reservado: false },
+  { emoji: '🏖️', nombre: 'Toallas de piscina', nota: '', buscar: 'toalla de playa', reservado: false },
+  { emoji: '🥂', nombre: 'Copas para el atardecer', nota: 'De vino o espumante', buscar: 'copas de vino', reservado: false },
+  { emoji: '🛋️', nombre: 'Cojines o mantas para la terraza', nota: '', buscar: 'cojines exterior', reservado: false },
+];
+
 const Cumple = () => {
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIRECCION + ', Chile')}`;
   const waze = `https://waze.com/ul?q=${encodeURIComponent(DIRECCION + ', Chile')}`;
   const confirmarEn = (bloque: string) =>
     `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\n${bloque}\nVoy con: `)}`;
   const llegoTarde = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\nNecesito llegar después de las 19:00, ¿coordinamos?\nVoy con: ')}`;
+  const yoLoRegalo = (nombre: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola! Para tu cumpleaños yo te regalo: ${nombre} 🎁`)}`;
   const alojamiento = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Me gustaría quedarme el fin de semana del cumpleaños, ¿me ayudas con alojamiento? 🏖️')}`;
 
 
@@ -111,6 +127,37 @@ const Cumple = () => {
           <Item icon={Shirt} title="Dress code: playero 🏖️">
             <p>Ven con lo más playero que tengas: camisa hawaiana, vestido de verano, pareo, lentes de sol… ¡todo vale!</p>
             <p>Trae algún <strong className="text-foreground">sombrero playero 👒</strong> para el sol, que pega muy fuerte.</p>
+          </Item>
+
+          <Item icon={Gift} title="Lista de deseos 🎁">
+            <p>Lo más importante es que vengas, no te compliques 😊 Pero si quieres darme un gusto, te dejo algunas ideas.</p>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button size="sm"><Gift className="w-4 h-4 mr-2" /> Ver lista de deseos</Button>
+              </DialogTrigger>
+              <DialogContent className="max-h-[85vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>Lista de deseos 🎁</DialogTitle>
+                  <DialogDescription>Lo más importante es que vengas, no te compliques 😊 Si quieres regalarme algo, avísame por WhatsApp para que no se repita.</DialogDescription>
+                </DialogHeader>
+                <ul className="space-y-3">
+                  {DESEOS.map((d) => (
+                    <li key={d.nombre} className={`rounded-xl border p-3 ${d.reservado ? 'opacity-50' : ''}`}>
+                      <p className="font-medium text-foreground">{d.emoji} {d.nombre}</p>
+                      {d.nota && <p className="text-sm text-muted-foreground">{d.nota}</p>}
+                      {d.reservado ? (
+                        <p className="text-sm font-medium mt-2">Ya reservado ✓</p>
+                      ) : (
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          <Button asChild size="sm"><a href={yoLoRegalo(d.nombre)} target="_blank" rel="noopener"><MessageCircle className="w-4 h-4 mr-1" /> Yo lo regalo</a></Button>
+                          <Button asChild size="sm" variant="outline"><a href={`https://listado.mercadolibre.cl/${encodeURIComponent(d.buscar.replace(/ /g, '-'))}`} target="_blank" rel="noopener">Ver ideas</a></Button>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </DialogContent>
+            </Dialog>
           </Item>
 
           <div id="confirmar" className="scroll-mt-6 rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
