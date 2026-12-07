@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, BedDouble, MessageCircle, Waves } from 'lucide-react';
+import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, BedDouble, MessageCircle, Waves, Shirt } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import hosts from '@/assets/hosts-image.jpg';
 import parrilla from '@/assets/combo-parrilla.jpg';
@@ -106,6 +106,11 @@ const Cumple = () => {
               <li><a className="text-primary underline" href="https://www.airbnb.cl/rooms/753469374767232802?check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">Departamento 1 · 4,98★ (92 reseñas)</a></li>
               <li><a className="text-primary underline" href="https://www.airbnb.cl/rooms/1540725200520898894?check_in=2026-12-26&check_out=2026-12-27" target="_blank" rel="noopener">Departamento 2 · 5,0★ (24 reseñas)</a></li>
             </ul>
+          </Item>
+
+          <Item icon={Shirt} title="Dress code: playero 🏖️">
+            <p>Ven con lo más playero que tengas: camisa hawaiana, vestido de verano, pareo, lentes de sol… ¡todo vale!</p>
+            <p>Lo único que pedimos: <strong className="text-foreground">que todos traigan sombrero 👒</strong>. Paja, de ala ancha, jockey o el más chistoso que encuentres.</p>
           </Item>
 
           <div id="confirmar" className="scroll-mt-6 rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
