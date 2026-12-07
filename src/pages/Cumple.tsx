@@ -32,6 +32,7 @@ const DESEOS = [
   { emoji: '🧦', nombre: 'Calcetas de lana de oveja', nota: 'Para andar en la casa, me encantan', reservado: false },
   { emoji: '🕶️', nombre: 'Gafas de sol', nota: '', reservado: false },
   { emoji: '👕', nombre: 'Guayaberas', nota: 'Talla L', reservado: false },
+  { emoji: '🩴', nombre: 'Chalas o hawaianas', nota: 'Talla 43', reservado: false },
   { emoji: '🚙', nombre: 'Aromas para la camioneta', nota: '', reservado: false },
   { emoji: '🌵', nombre: 'Suculentas', nota: 'Para plantar alrededor de la piscina', reservado: false },
   { emoji: '🔥', nombre: 'Implementos parrilleros', nota: 'Cuchillos, pinzas, tabla para picar, delantal, set de aliños o sal parrillera…', reservado: false },
