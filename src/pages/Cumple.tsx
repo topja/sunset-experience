@@ -34,7 +34,7 @@ const DESEOS = [
   { emoji: '👕', nombre: 'Guayaberas', nota: 'Talla L', reservado: false },
   { emoji: '🚙', nombre: 'Aromas para la camioneta', nota: '', reservado: false },
   { emoji: '🌵', nombre: 'Suculentas', nota: 'Para plantar alrededor de la piscina', reservado: false },
-  { emoji: '🔥', nombre: 'Implementos parrilleros', nota: 'Pinzas, tabla para picar, delantal…', reservado: false },
+  { emoji: '🔥', nombre: 'Implementos parrilleros', nota: 'Cuchillos, pinzas, tabla para picar, delantal…', reservado: false },
   { emoji: '🏖️', nombre: 'Toallas de piscina', nota: '', reservado: false },
 ];
 
