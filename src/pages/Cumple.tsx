@@ -110,7 +110,7 @@ const Cumple = () => {
 
           <Item icon={Shirt} title="Dress code: playero 🏖️">
             <p>Ven con lo más playero que tengas: camisa hawaiana, vestido de verano, pareo, lentes de sol… ¡todo vale!</p>
-            <p>Lo único que pedimos: <strong className="text-foreground">que todos traigan sombrero 👒</strong>. Paja, de ala ancha, jockey o el más chistoso que encuentres.</p>
+            <p>Trae algún <strong className="text-foreground">sombrero playero 👒</strong> para el sol, que pega muy fuerte.</p>
           </Item>
 
           <div id="confirmar" className="scroll-mt-6 rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
