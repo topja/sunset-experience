@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bus, Sunset, ArrowLeft, CalendarPlus, CalendarDays, Clock, MapPin, BedDouble, MessageCircle, Waves } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,11 +26,9 @@ const Item = ({ icon: Icon, title, children }: { icon: typeof MapPin; title: str
 );
 
 const Cumple = () => {
-  const [acompanantes, setAcompanantes] = useState('');
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIRECCION + ', Chile')}`;
   const waze = `https://waze.com/ul?q=${encodeURIComponent(DIRECCION + ', Chile')}`;
-  const con = acompanantes.trim();
-  const mensajeConfirmar = '¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\n' + (con ? `Voy con: ${con}` : 'Voy solo/a');
+  const mensajeConfirmar = '¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\nVoy con: ';
   const whatsappConfirmar = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensajeConfirmar)}`;
   const alojamiento = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Me gustaría quedarme el fin de semana del cumpleaños, ¿me ayudas con alojamiento? 🏖️')}`;
 
@@ -53,7 +50,7 @@ const Cumple = () => {
           <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
           <div className="flex flex-wrap gap-3 mt-6">
             <Button asChild size="lg">
-              <a href="#confirmar"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
+              <a href={whatsappConfirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
             </Button>
             <Button asChild size="lg" variant="secondary">
               <a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-5 h-5 mr-2" /> Agregar al calendario</a>
@@ -110,15 +107,6 @@ const Cumple = () => {
 
           <div id="confirmar" className="scroll-mt-6 rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
             <p className="text-lg font-semibold">Confirma tu asistencia hasta el martes 8 de diciembre</p>
-            <label htmlFor="acompanantes" className="block text-sm text-primary-foreground/90">¿Con quién vienes?</label>
-            <input
-              id="acompanantes"
-              type="text"
-              value={acompanantes}
-              onChange={(e) => setAcompanantes(e.target.value)}
-              placeholder="Ej: Seba y Cami (vacío si vienes solo/a)"
-              className="w-full rounded-lg px-4 py-3 text-foreground bg-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary"
-            />
             <Button asChild size="lg" variant="secondary">
               <a href={whatsappConfirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar por WhatsApp</a>
             </Button>
