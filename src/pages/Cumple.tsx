@@ -28,8 +28,9 @@ const Item = ({ icon: Icon, title, children }: { icon: typeof MapPin; title: str
 const Cumple = () => {
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(DIRECCION + ', Chile')}`;
   const waze = `https://waze.com/ul?q=${encodeURIComponent(DIRECCION + ', Chile')}`;
-  const mensajeConfirmar = '¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\nVoy con: ';
-  const whatsappConfirmar = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensajeConfirmar)}`;
+  const confirmarEn = (bloque: string) =>
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\n${bloque}\nVoy con: `)}`;
+  const llegoTarde = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Confirmo mi asistencia a tu cumpleaños del sábado 26 de diciembre 🎉\nNecesito llegar después de las 19:00, ¿coordinamos?\nVoy con: ')}`;
   const alojamiento = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('¡Hola! Me gustaría quedarme el fin de semana del cumpleaños, ¿me ayudas con alojamiento? 🏖️')}`;
 
 
@@ -50,7 +51,7 @@ const Cumple = () => {
           <h1 className="text-4xl lg:text-6xl font-heading font-bold mb-4">¡Te invito a mi cumpleaños! 🎂</h1>
           <div className="flex flex-wrap gap-3 mt-6">
             <Button asChild size="lg">
-              <a href={whatsappConfirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
+              <a href="#confirmar"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar asistencia</a>
             </Button>
             <Button asChild size="lg" variant="secondary">
               <a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-5 h-5 mr-2" /> Agregar al calendario</a>
@@ -107,9 +108,16 @@ const Cumple = () => {
 
           <div id="confirmar" className="scroll-mt-6 rounded-2xl bg-primary text-primary-foreground p-6 text-center space-y-3">
             <p className="text-lg font-semibold">Confirma tu asistencia hasta el martes 8 de diciembre</p>
-            <Button asChild size="lg" variant="secondary">
-              <a href={whatsappConfirmar} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Confirmar por WhatsApp</a>
-            </Button>
+            <p className="text-sm text-primary-foreground/90">Para recibirlos bien, elige en qué bloque llegas 😉</p>
+            <div className="flex flex-col gap-2">
+              <Button asChild size="lg" variant="secondary">
+                <a href={confirmarEn('Llego en el bloque del almuerzo (12:00 a 16:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Llego de 12:00 a 16:00</a>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <a href={confirmarEn('Llego en el bloque de la tarde (17:00 a 19:00)')} target="_blank" rel="noopener"><MessageCircle className="w-5 h-5 mr-2" /> Llego de 17:00 a 19:00</a>
+              </Button>
+            </div>
+            <p className="text-sm text-primary-foreground/90">¿Necesitas llegar más tarde? <a className="underline font-medium" href={llegoTarde} target="_blank" rel="noopener">Escríbeme y coordinamos</a></p>
             <p className="text-sm text-primary-foreground/90 pt-2">Y guárdalo en tu calendario:</p>
             <div className="flex flex-wrap justify-center gap-2">
               <Button asChild size="sm" variant="secondary"><a href={GCAL} target="_blank" rel="noopener"><CalendarPlus className="w-4 h-4 mr-2" /> Google Calendar</a></Button>
